@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rajnandini Pardeshi</title>
+<meta name="claude:search" content="Personal portfolio website of an AI engineer, styled like an engineering blueprint. Visitors type commands in a small terminal, trace how a question moves through a model router, open project details and find contact links. Navy, white and blue drawing-sheet look with a grid, outlined lettering, and light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rajnandini Pardeshi, AI Engineer in Pune. AI agents, LLM applications and model routing in Python.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230f1f38'/><text x='16' y='22' font-size='15' font-weight='700' font-family='monospace' fill='%236ba6ff' text-anchor='middle'>RP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Colours: edit the light set here, the dark set below (it appears twice) */
+:root{color-scheme:light;--bg:#ffffff;--panel:#f3f6fa;--ink:#0f1f38;--body:#3f4d63;--dim:#5d6b82;--line:#d3dbe7;--grid:#0f1f380a;--gold:#1d4fd7;--rose:#17499c;--foot:#0f1f38;
+--head:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1724;--panel:#172234;--ink:#f2f6fc;--body:#b7c3d6;--dim:#8797b0;--line:#2d3d57;--grid:#a9c7ff0a;--gold:#6ba6ff;--rose:#9cc6ff;--foot:#0a111c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1724;--panel:#172234;--ink:#f2f6fc;--body:#b7c3d6;--dim:#8797b0;--line:#2d3d57;--grid:#a9c7ff0a;--gold:#6ba6ff;--rose:#9cc6ff;--foot:#0a111c}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{-webkit-text-size-adjust:100%}body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/44px 44px,var(--bg);color:var(--body);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1;margin:0}a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}a,button{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}strong{color:var(--ink)}
+.wrap{max-width:1140px;margin:auto;padding-inline:max(20px,4vw)}.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.logo{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}.logo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:10px}
+nav{display:flex;gap:22px;margin-inline:auto;overflow-x:auto;scrollbar-width:none}nav a{flex:none;text-decoration:none;padding:12px 0 10px;border-bottom:2px solid transparent;white-space:nowrap}nav a:hover,nav a[aria-current]{color:var(--ink);border-color:var(--gold)}
+#theme{border:1px solid var(--line);background:var(--panel);height:44px;padding:0 14px;white-space:nowrap}#theme:hover{border-color:var(--gold)}
+#menu{display:none;border:1px solid var(--line);background:var(--panel);height:44px;padding:0 14px}
+@media(max-width:860px){header .wrap{gap:8px;height:60px}.logo{margin-right:auto;font-size:12px;letter-spacing:0;padding-block:12px}#menu{display:block}#theme{padding:0 12px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0003;max-height:calc(100vh - 60px);overflow-y:auto}nav.open{display:flex}nav a{font-size:16px;padding:14px max(20px,4vw);border-bottom:1px solid var(--line)}nav a[aria-current]{background:var(--panel);border-color:var(--line);color:var(--gold)}}
+</style>
+<header><div class="wrap mono">
+<a class="logo" href="#top">RAJNANDINI.PARDESHI</a>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<button id="theme" type="button">Dark</button><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<style>
+.hero{margin:0 max(12px,3vw);border:1px solid var(--line);border-top:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center;min-height:min(780px,calc(100vh - 100px));padding-block:56px}
+.sheet{color:var(--rose)}h1{font-size:clamp(48px,8.4vw,108px);line-height:.98;letter-spacing:-.03em;margin:18px 0 22px}
+h1 span{display:block}h1 span+span{color:transparent;-webkit-text-stroke:1.5px var(--dim)}
+#role{font:500 clamp(20px,2.4vw,26px)/1.3 var(--head);color:var(--ink);min-height:1.3em;margin:0 0 30px}#role::after{content:"";display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:4px;vertical-align:-.12em;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+.reach{display:flex;flex-wrap:wrap;gap:6px 26px}.reach a,.reach button{background:none;border:0;border-bottom:1px dotted var(--dim);padding:10px 0;text-decoration:none;overflow-wrap:anywhere}.reach span{padding:10px 0;color:var(--dim)}.reach a:hover,.reach button:hover{color:var(--gold);border-color:var(--gold)}
+.side{display:grid;gap:16px}
+.spec{margin:0;padding:10px 18px;background:linear-gradient(var(--gold),var(--gold)) 0 0/12px 2px,linear-gradient(var(--gold),var(--gold)) 0 0/2px 12px,linear-gradient(var(--gold),var(--gold)) 100% 100%/12px 2px,linear-gradient(var(--gold),var(--gold)) 100% 100%/2px 12px,var(--panel);background-repeat:no-repeat;border:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.spec div:last-child{border:0}.spec dt{color:var(--dim)}.spec dd{margin:0;color:var(--rose);text-align:right;font-weight:600}
+.term{border:1px solid var(--line);background:#0a111c;color:#c3cfe0}.term>p{margin:0;padding:9px 12px;background:var(--panel);color:var(--dim);border-bottom:1px solid var(--line)}
+#out{height:190px;overflow-y:auto;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;line-height:1.55}#out b{color:#6ba6ff;font-weight:400}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.quick button{background:none;border:1px solid #3a4d6b;padding:8px 10px;color:#c3cfe0}.quick button:hover{border-color:#6ba6ff;color:#6ba6ff}
+.term form{display:flex;align-items:center;gap:8px;border-top:1px solid #3a4d6b;padding:0 12px;color:#9cc6ff}.term input{flex:1;background:none;border:0;outline-offset:-2px;color:#fff;font:16px var(--mono);height:46px}.term input::placeholder{color:#8797b0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:36px;padding-block:44px}}
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<div class="sheet mono">Sheet 01, drawn in Pune, India</div>
+<h1><span>Rajnandini</span><span>Pardeshi</span></h1>
+<p id="role">AI Engineer</p>
+<div class="reach mono"><span>Pune, Maharashtra</span><button type="button" id="copy">rajnandinipardeshi03@gmail.com</button><a href="https://github.com/Nandinip-dev" target="_blank" rel="noreferrer">github.com/Nandinip-dev</a><a href="https://www.linkedin.com/in/rajnandini-pardeshi-5b0ba042a" target="_blank" rel="noreferrer">LinkedIn</a></div>
+</div>
+<div class="side">
+<dl class="spec mono"><div><dt>Status</dt><dd>Open to AI roles</dd></div><div><dt>Focus</dt><dd>Agents, LLM routing</dd></div><div><dt>Experience</dt><dd>1 year internship</dd></div><div><dt>Studying</dt><dd>MCA, Pune</dd></div><div><dt>Latest</dt><dd>Zenodo preprint</dd></div></dl>
+<div class="term mono"><p>guest@rajnandini</p><div id="out" role="log" aria-label="Terminal output" tabindex="0">Welcome. Type <b>help</b> to see the commands.</div>
+<div class="quick"><button type="button">about</button><button type="button">projects</button><button type="button">contact</button><button type="button">help</button></div>
+<form id="cli"><span aria-hidden="true">&gt;</span><input id="cmd" aria-label="Terminal command" placeholder="type 'help'" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div>
+</div>
+</div></section>
+
+<style>
+.s{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,104px)}.hero+.s{margin-top:40px}
+.n{display:flex;align-items:center;gap:14px;color:var(--dim);margin-bottom:34px}.n b{color:var(--gold)}.n::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.02em;max-width:20ch;margin-bottom:30px;text-wrap:balance}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}.two p{margin:0 0 18px}
+.nums{margin:0;background:var(--panel);border:1px solid var(--line);padding:12px 26px}.nums div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px dashed var(--line)}.nums div:last-child{border:0}.nums dd{flex:none;margin:0;font:700 34px/1 var(--head);color:var(--rose);white-space:nowrap}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s" id="about"><div class="wrap"><div class="n mono"><b>01</b>Profile</div>
+<h2>AI agents that know when to ask a person.</h2>
+<div class="two"><div>
+<p>I'm an <strong>AI Engineer and MCA student</strong> with 1 year of internship experience in AI development. I build AI agents and LLM applications in Python.</p>
+<p>My projects focus on two things: <strong>spending less on large models</strong> by sending each question to the right one, and <strong>keeping a human in charge</strong> before an agent acts. I work with MCP servers, RAG, vector databases, FastAPI and Docker.</p></div>
+<dl class="nums"><div><dt>Lower LLM cost in the NeuroRoute benchmark</dt><dd>61%</dd></div><div><dt>Test questions in that benchmark</dt><dd>241</dd></div><div><dt>Emails InvoiceGuard sends without approval</dt><dd>0</dd></div><div><dt>BCA CGPA</dt><dd>8.67/10</dd></div></dl></div>
+</div></section>
+
+<style>
+.job{border-left:2px solid var(--gold);padding-left:clamp(18px,3vw,34px)}.job h3{font-size:24px}.job .mono{color:var(--dim);margin:8px 0 18px}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:74ch}.pts li{padding-left:22px;position:relative}.pts li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:2px;background:var(--rose)}
+.lk{display:inline-block;color:var(--gold);text-decoration:none;border-bottom:1px solid;padding:10px 0 4px;margin-top:14px}
+</style>
+<section class="s" id="experience"><div class="wrap"><div class="n mono"><b>02</b>Experience</div>
+<h2>A year on a live travel product.</h2>
+<div class="job"><h3>EuroTripSaver, AI trip planner development</h3><div class="mono">Internship, October 2025 – November 2026</div>
+<ul class="pts"><li>Helped deliver an AI trip planner covering 29 European cities by using DeepSeek through the OpenAI SDK.</li><li>Supported plans based on 4 inputs (duration, daily budget, interests, pace) by working with destination and landmark data.</li><li>Contributed to a live web application for budget travellers by using Next.js 16 and React 19, with Supabase and PostgreSQL for backend data management and application features.</li></ul>
+<a class="lk mono" href="https://eurotripsaver.com/trip-planner" target="_blank" rel="noreferrer">Open the trip planner ↗</a></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.pic{height:170px;border-bottom:1px solid var(--line);overflow:hidden;background:#0d1522}.pic img{width:100%;height:100%;object-fit:cover;object-position:left top}.pic svg{width:100%;height:100%}
+.in{padding:22px;display:flex;flex-direction:column;flex:1}.in h3{font-size:22px}.in p{margin:10px 0 14px;font-size:16px}.act{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 20px}.act button,.act a{background:none;border:0;border-bottom:1px solid;padding:10px 0 4px;color:var(--rose);text-decoration:none}.act a{color:var(--gold)}
+.route{margin-top:44px;border:1px solid var(--line);background:var(--panel);padding:clamp(18px,3vw,32px)}.route h3{font-size:24px}.route>p{margin:10px 0 18px;max-width:64ch}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button{border:1px solid var(--line);background:var(--bg);padding:11px 16px;min-height:44px}.pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.scroll{overflow-x:auto;margin-top:18px}.scroll svg{min-width:660px;width:100%;display:block}
+.route rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.route path{fill:none;stroke:var(--line);stroke-width:1.5}.route text{fill:var(--dim);font:14px var(--mono);text-anchor:middle}
+.route .on rect{stroke:var(--gold);stroke-width:2.5}.route .on text{fill:var(--ink)}.route path.on{stroke:var(--gold);stroke-width:3;stroke-dasharray:8 6;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-14}}
+#why{margin:14px 0 0;color:var(--ink)}
+dialog{border:1px solid var(--gold);background:var(--bg);color:var(--body);max-width:720px;width:calc(100% - 32px);max-height:86vh;padding:0;overflow-y:auto}dialog::backdrop{background:#070c14cc}dialog .in{padding:clamp(22px,4vw,36px)}dialog h3{font-size:clamp(24px,6vw,30px)}dialog .in{padding-top:0}#x{position:sticky;top:12px;display:block;margin:12px 12px 0 auto;z-index:1;border:1px solid var(--line);background:var(--panel);min-height:44px;padding:0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px;padding:0;list-style:none}.tags li{border:1px solid var(--line);padding:6px 10px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.pic{height:200px}}
+</style>
+<section class="s" id="projects"><div class="wrap"><div class="n mono"><b>03</b>Projects</div>
+<h2>Three builds you can open.</h2>
+<div class="cards" id="cards"></div>
+<div class="route"><h3>How NeuroRoute sends a question</h3><p>Pick a question type and follow the path. This is a drawing of the routing idea, not the live system.</p>
+<div class="pick mono" id="pick"><button type="button" aria-pressed="true">Leave balance lookup</button><button type="button" aria-pressed="false">Multi-step policy calculation</button></div>
+<div class="scroll"><svg viewBox="0 0 900 270" id="map" aria-hidden="true"></svg></div><p id="why" aria-live="polite"></p></div>
+</div></section>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" class="mono" type="button">Close</button><div class="in"><h3 id="dt"></h3><p id="dk" class="mono"></p><ul class="pts" id="dp"></ul><ul class="tags mono" id="dg"></ul><div class="act mono" id="da"></div></div></dialog>
+
+<style>
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-width:1px 0 0 1px;background:var(--bg)}.stack details{border:1px solid var(--line);border-width:0 1px 1px 0;padding:24px}.stack h3{font:600 14px var(--mono);color:var(--gold)}.stack .tags{margin:16px 0 0}.stack summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}.stack summary::-webkit-details-marker{display:none}.stack summary::after{content:"+";font:22px/1 var(--mono);color:var(--dim)}.stack details[open]>summary::after{content:"–"}
+@media(max-width:760px){.stack{grid-template-columns:minmax(0,1fr)}.stack details{padding:0 16px}.stack summary{min-height:56px}.stack .tags{margin:0;padding-bottom:20px}}
+</style>
+<section class="s" id="skills"><div class="wrap"><div class="n mono"><b>04</b>Skills</div><h2>The parts list.</h2><div class="stack" id="stack"></div></div></section>
+
+<section class="s" id="research"><div class="wrap"><div class="n mono"><b>05</b>Research</div>
+<h2>How students really use LLMs.</h2>
+<div class="two"><div><p><strong>Impact of Large Language Models on Learning and Problem-Solving Skills Among CS and IT Students</strong></p><p>Sole author. Preprint on Zenodo, November 2026. A survey study of 24 students.</p><a class="lk mono" href="https://doi.org/10.5281/zenodo.24582825" target="_blank" rel="noreferrer">Read the preprint ↗</a></div>
+<dl class="nums"><div><dt>Used LLMs daily</dt><dd>79.2%</dd></div><div><dt>Reported a positive impact</dt><dd>75.0%</dd></div></dl></div>
+</div></section>
+
+<section class="s" id="education"><div class="wrap"><div class="n mono"><b>06</b>Education</div>
+<h2>Computer applications, twice over.</h2>
+<div class="two"><div class="job"><h3>Master of Computer Applications (MCA)</h3><div class="mono">2025 – Present</div><p>Sinhgad Institute of Management, Pune</p></div><div class="job"><h3>Bachelor of Computer Applications (BCA)</h3><div class="mono">2022 – 2025, CGPA 8.67/10</div><p>KBC North Maharashtra University, Jalgaon</p></div></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--foot);color:#c3cfe0;padding-block:clamp(56px,8vw,96px) 28px}footer h2{color:#fff}footer .n{color:#8797b0}footer .n b{color:#6ba6ff}footer .n::after{background:#2d3d57}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 64px}.cta a{border:1px solid #4d648a;padding:14px 20px;text-decoration:none;overflow-wrap:anywhere}.cta a:first-child{background:#6ba6ff;border-color:#6ba6ff;color:#0f1724;font-weight:600}.cta a:hover{border-color:#fff}.end{border-top:1px solid #2d3d57;padding-top:20px;color:#8797b0}
+</style>
+<footer id="contact"><div class="wrap"><div class="n mono"><b>07</b>Contact</div>
+<h2>Hiring for an AI role?</h2><p>I'm looking for AI Engineer, Generative AI Developer and AI Agent Engineer roles. Email is the best way to reach me.</p>
+<div class="cta mono"><a href="mailto:rajnandinipardeshi03@gmail.com">rajnandinipardeshi03@gmail.com</a><a href="https://www.linkedin.com/in/rajnandini-pardeshi-5b0ba042a" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Nandinip-dev" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+<div class="end mono">© 2026 Rajnandini Pardeshi, Pune</div></div></footer>
+<style>
+/* Phones */
+.reach a,.reach button,.reach span,.lk,.act a,.act button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:640px){
+body{font-size:16px;background-size:32px 32px,32px 32px,auto}.wrap{padding-inline:20px}
+.hero{margin:0;border:0}.hero .wrap{padding-block:32px 40px;gap:28px}.hero+.s{margin-top:0}
+h1{font-size:clamp(46px,15.5vw,68px);margin:12px 0 14px}#role{margin-bottom:16px}
+.reach{display:grid;grid-template-columns:auto 1fr;gap:0 16px}.reach>:nth-child(1){display:none}.reach>:nth-child(2){grid-column:1/-1}.reach a,.reach button{border-bottom:1px solid var(--line);text-align:left}
+#out{height:128px}.quick{display:grid;grid-template-columns:repeat(4,auto)}.quick button{padding:0 2px;min-height:44px;letter-spacing:0}
+.s{padding-block:52px}.n{margin-bottom:22px}h2{margin-bottom:22px}.nums{padding:6px 18px}.nums div{padding:14px 0}.nums dd{font-size:28px}
+.pic{height:180px}.in{padding:18px}.act{gap:4px 24px}
+.pick{display:grid}.pick button{min-height:48px;text-align:left}.scroll svg{min-width:0;max-width:360px;margin:auto}
+dialog{width:100%;max-width:none;max-height:88vh;margin:auto 0 0;border-width:2px 0 0}
+.cta{display:grid;margin-bottom:44px}.cta a{padding:15px 14px;text-align:center}
+}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, email='rajnandinipardeshi03@gmail.com';
+
+/* ---- Content you can edit ---- */
+const roles=['AI Engineer','Generative AI Developer','AI Agent Engineer','Python Developer'];
+const flow='<svg viewBox="0 0 360 170" role="img" aria-label="Invoice, draft, human approval, then email"><path d="M50 78H310" stroke="#4d648a" stroke-width="2"/>'+[['Invoice',50],['Draft',137],['Approve',224],['Email',310]].map(([t,x],i)=>`<circle cx="${x}" cy="78" r="${i==2?26:17}" fill="${i==2?'#6ba6ff':'#172234'}" stroke="${i==2?'#6ba6ff':'#9cc6ff'}" stroke-width="2"/><text x="${x}" y="128" fill="#f2f6fc" font-family="monospace" font-size="14" text-anchor="middle">${t}</text>`).join('')+'<path d="M213 79l8 8 15-17" fill="none" stroke="#0f1724" stroke-width="4"/></svg>';
+const projects=[
+{t:'InvoiceGuard',k:'Unattended AI agent for Odoo ERP',d:'Checks for overdue invoices every hour and drafts the reminder. A person approves before anything is sent.',pic:flow,
+ live:'https://invoiceguard.rajnandinipardeshi02.workers.dev/',git:'https://github.com/Nandinip-dev/invoiceguard',
+ p:['Automated hourly follow-up on overdue Odoo invoices by building an unattended LLM agent with FastMCP and Gemini.','Ensured 0 emails are sent without human approval by building a Telegram approval workflow with a SQLite audit log.','Limited the agent to 4 MCP tools and 100,000 tokens a day by coding guardrails, data anonymisation and injection checks.','Enabled one-command startup of 5 services by containerising them with Docker Compose, backed by 60 automated tests.'],
+ g:['Python','FastAPI','FastMCP','Gemini API','Odoo API','Docker','SQLite','Telegram Bot API']},
+{t:'NeuroRoute',k:'AI model routing system',d:'Scores how hard each question is, then sends it to a suitable model instead of always paying for the biggest one.',pic:'<img src="img/mission_control.webp" alt="NeuroRoute replaying its benchmark questions">',
+ live:'https://neuroroute.rajnandinipardeshi02.workers.dev/',git:'https://github.com/Nandinip-dev/NeuroRoute',
+ p:['Reduced LLM cost per question by 61% and median latency by 56% on 241 test questions, compared with a fixed large-model pipeline, by routing each query to a suitable model using a 9-feature complexity score.','Kept task success within 2.1 points (61.0% vs 63.1%) by escalating only low-confidence answers to a larger model.','Supported 5 step types (SQL, RAG, calculator, code, vision) by building per-request execution graphs with FAISS retrieval.'],
+ g:['Python','FastAPI','LLM APIs','FAISS','Docker','Query complexity estimation','Model routing']},
+{t:'ERP Management System',k:'Northstar ERP, team project',d:'Backend services and secured REST APIs for a live team ERP.',pic:'<img src="img/northstar.webp" alt="Northstar ERP sign-in page">',
+ live:'https://northstar-erp.duckdns.org/login',
+ p:['Delivered 4 backend modules (organization, user, project, asset) for a live team ERP by developing Django services.','Secured ERP data by building and testing REST APIs with authentication and role-based access control in a Git/GitHub team.'],
+ g:['Django','Django REST Framework','PostgreSQL','Supabase','Git','Postman']}];
+const skills={'AI agents and LLMs':'LLM agents, Unattended agents, Model Context Protocol (MCP), FastMCP, Tool calling, Query routing, Model routing, Query complexity estimation, Response verification, Human-in-the-loop approvals, Guardrails, Tool allowlists, Access levels, Data anonymisation, Prompt-injection defence, Token budgets',
+'Generative AI and RAG':'LLMs, Retrieval-Augmented Generation, Prompt engineering, Text embeddings, Semantic search, Vector search, Chunking strategies, Retrieval evaluation, NLP, PyPDF',
+'LLM tools and APIs':'DeepSeek API, OpenAI SDK, Google Gemini API, Ollama, Llama 3.2, Sentence Transformers (MiniLM)',
+'Backend and ERP':'FastAPI, Pydantic, Django, Django REST Framework, REST APIs, Authentication, RBAC, Error handling, Odoo API, Telegram Bot API',
+'Languages and databases':'Python, SQL, Bash, Java, PostgreSQL, SQLite, Supabase, ChromaDB',
+'DevOps and tools':'Linux, Docker, Docker Compose, Git, GitHub, GitHub Actions (CI), Deployment, Secrets management, Monitoring, Health checks, Audit logs, Backups, Incident alerts, pytest, Postman, VS Code, Jupyter Notebook',
+'Data science and ML':'NumPy, Pandas, Scikit-learn, Matplotlib, Statistical analysis',
+'Currently learning':'LangChain, Hugging Face Transformers, Streamlit'};
+
+/* ---- Projects, details and skills ---- */
+const links=p=>`<a href="${p.live}" target="_blank" rel="noreferrer">Live site ↗</a>`+(p.git?`<a href="${p.git}" target="_blank" rel="noreferrer">Code ↗</a>`:'');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+$('#cards').innerHTML=projects.map((p,i)=>`<article class="card"><div class="pic">${p.pic}</div><div class="in"><h3>${p.t}</h3><p>${p.d}</p><div class="act mono"><button type="button" data-i="${i}" aria-label="Details of ${p.t}">Details →</button>${links(p)}</div></div></article>`).join('');
+$('#stack').innerHTML=Object.entries(skills).map(([k,v])=>`<details open><summary><h3>${k}</h3></summary><ul class="tags mono">${li(v.split(', '))}</ul></details>`).join('');
+if(matchMedia('(max-width: 760px)').matches)$$('#stack details').forEach((d,i)=>d.open=i<1);
+const dlg=$('#dlg');
+$('#cards').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=projects[b.dataset.i];$('#dt').textContent=p.t;$('#dk').textContent=p.k;$('#dp').innerHTML=li(p.p);$('#dg').innerHTML=li(p.g);$('#da').innerHTML=links(p);dlg.showModal();dlg.scrollTop=0};
+$('#x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+/* ---- Routing diagram ---- */
+const box={q:[70,135,'Question'],s:[235,135,'Score'],a:[430,45,'Small'],b:[430,135,'Medium'],c:[430,225,'Large'],k:[630,135,'Check'],z:[820,135,'Answer']};
+const wire={qs:'M125 135H180',sa:'M290 135C335 135 330 45 375 45',sb:'M290 135H375',sc:'M290 135C335 135 330 225 375 225',az:'M485 45H740Q820 45 820 111',bk:'M485 135H575',kc:'M630 159Q630 225 485 215',kz:'M685 135H765',cz:'M485 235H740Q820 235 820 159'};
+const trips=[{n:'qsaz',w:['qs','sa','az'],t:'An easy lookup goes to the small model with a database query. No checker is needed, so it stops there.'},{n:'qsbkcz',w:['qs','sb','bk','kc','cz'],t:'A harder question starts on a bigger model and gets checked. If the check fails, it moves up to the large model.'}];
+const tall={box:{q:[170,30,'Question'],s:[170,112,'Score'],a:[58,206,'Small'],b:[170,206,'Medium'],c:[282,206,'Large'],k:[170,300,'Check'],z:[170,390,'Answer']},
+wire:{qs:'M170 54V88',sa:'M170 136C170 164 58 150 58 182',sb:'M170 136V182',sc:'M170 136C170 164 282 150 282 182',az:'M58 230V390H122',bk:'M170 230V276',kc:'M218 300H264V230',kz:'M170 324V366',cz:'M300 230V390H218'}};
+const phone=matchMedia('(max-width: 640px)');let trip=0;
+const trace=i=>{trip=i;const t=trips[i],p=phone.matches,B=p?tall.box:box,W=p?tall.wire:wire,h=p?48:55;$('#map').setAttribute('viewBox',p?'0 0 340 420':'0 0 900 270');$('#map').innerHTML=Object.entries(W).map(([k,d])=>`<path d="${d}" class="${t.w.includes(k)?'on':''}"/>`).join('')+Object.entries(B).map(([k,[x,y,l]])=>`<g class="${t.n.includes(k)?'on':''}"><rect x="${x-h}" y="${y-24}" width="${h*2}" height="48"/><text x="${x}" y="${y+5}">${l}</text></g>`).join('');$('#why').textContent=t.t;$$('#pick button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$$('#pick button').forEach((b,i)=>b.onclick=()=>trace(i));trace(0);phone.addEventListener('change',()=>trace(trip));
+
+/* ---- Theme ---- */
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const label=()=>{const t=isDark()?'Light':'Dark';$('#theme').textContent=t;$('#theme').setAttribute('aria-label',t+' theme')};
+const setTheme=t=>{root.dataset.theme=t;try{localStorage.setItem('rp-theme',t)}catch{}label()};
+try{const t=localStorage.getItem('rp-theme');if(t)root.dataset.theme=t}catch{}
+$('#theme').onclick=()=>setTheme(isDark()?'light':'dark');label();
+const themeWatch=new MutationObserver(label);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---- Phone menu ---- */
+const menu=open=>{$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'Close':'Menu'};
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));$('#nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)});
+
+/* ---- Terminal ---- */
+const out=$('#out'), go=id=>$(id).scrollIntoView();
+const cmds={help:()=>'about, experience, projects, skills, research, education, contact: jump to a section\nwhoami: short intro\ntheme: switch light and dark\nclear: empty this window',
+whoami:()=>'Rajnandini Pardeshi, AI Engineer in Pune. Builds AI agents and LLM applications in Python.',theme:()=>{$('#theme').click();return 'Theme changed.'},clear:()=>{out.textContent='';return null}};
+for(const s of['about','experience','projects','skills','research','education','contact'])cmds[s]=()=>{setTimeout(()=>go('#'+s),350);return s==='contact'?email:'Opening '+s+'...'};
+const run=raw=>{const c=raw.trim().toLowerCase();if(!c)return;const f=Object.hasOwn(cmds,c)?cmds[c]:()=>`"${raw.trim()}" is not a command. Type help.`;const a=f();if(a===null)return;const b=document.createElement('b');b.textContent='\n> '+raw.trim()+'\n';out.append(b,a);out.scrollTop=out.scrollHeight};
+$('#cli').onsubmit=e=>{e.preventDefault();run($('#cmd').value);$('#cmd').value=''};
+$$('.quick button').forEach(b=>b.onclick=()=>run(b.textContent));
+
+/* ---- Copy email, typed roles, active menu item ---- */
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(email);b.textContent='Email copied'}catch{b.textContent='Select and copy: '+email}setTimeout(()=>b.textContent=email,1800)};
+if(!calm){let r=0,n=roles[0].length,del=true;const type=()=>{n+=del?-1:1;$('#role').textContent=roles[r].slice(0,n);let w=del?35:75;if(!n){del=false;r=(r+1)%roles.length}else if(!del&&n===roles[r].length){del=true;w=1900}setTimeout(type,w)};setTimeout(type,2200)}
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55%'});
+$$('.s,footer').forEach(s=>seen.observe(s));
+}
+</script>
+</body>
+</html>

@@ -20,6 +20,7 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:linear-gradient(var(
 h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1;margin:0}a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}a,button{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}strong{color:var(--ink)}
 .wrap{max-width:1140px;margin:auto;padding-inline:max(20px,4vw)}.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+#coords{position:fixed;right:16px;bottom:16px;z-index:4;padding:6px 10px;background:var(--panel);border:1px solid var(--line);color:var(--dim);pointer-events:none;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s}#coords.on{opacity:1}#coords b{color:var(--rose);font-weight:600}@media(hover:none),(pointer:coarse){#coords{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -245,7 +246,14 @@ $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboa
 if(!calm){let r=0,n=roles[0].length,del=true;const type=()=>{n+=del?-1:1;$('#role').textContent=roles[r].slice(0,n);let w=del?35:75;if(!n){del=false;r=(r+1)%roles.length}else if(!del&&n===roles[r].length){del=true;w=1900}setTimeout(type,w)};setTimeout(type,2200)}
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55%'});
 $$('.s,footer').forEach(s=>seen.observe(s));
+
+/* ---- Cursor X/Y coordinates ---- */
+const coords=$('#coords');
+if(coords){let raf=0,cx=0,cy=0;const draw=()=>{raf=0;coords.innerHTML=`X <b>${String(cx).padStart(4,'0')}</b> · Y <b>${String(cy).padStart(4,'0')}</b>`;coords.classList.add('on')};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;cx=Math.round(e.clientX);cy=Math.round(e.clientY);if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
+document.addEventListener('mouseleave',()=>coords.classList.remove('on'))}
 }
 </script>
+<div id="coords" class="mono" aria-hidden="true">X 0000 · Y 0000</div>
 </body>
 </html>

@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:linear-gradient(var(
 h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1;margin:0}a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}a,button{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}strong{color:var(--ink)}
 .wrap{max-width:1140px;margin:auto;padding-inline:max(20px,4vw)}.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
-#coords{position:fixed;right:16px;bottom:16px;z-index:4;padding:6px 10px;background:var(--panel);border:1px solid var(--line);color:var(--dim);pointer-events:none;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s}#coords.on{opacity:1}#coords b{color:var(--rose);font-weight:600}@media(hover:none),(pointer:coarse){#coords{display:none}}
+#coords{position:fixed;right:16px;bottom:16px;z-index:4;padding:6px 10px;background:var(--panel);border:1px solid var(--line);color:var(--dim);pointer-events:none;font-variant-numeric:tabular-nums;opacity:.8;transition:opacity .2s ease,border-color .2s ease}#coords.on{opacity:1}#coords b{color:var(--rose);font-weight:600}@media(max-width:640px){#coords{right:12px;bottom:12px;padding:5px 8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -248,12 +248,20 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('n
 $$('.s,footer').forEach(s=>seen.observe(s));
 
 /* ---- Cursor X/Y coordinates ---- */
-const coords=$('#coords');
-if(coords){let raf=0,cx=0,cy=0;const draw=()=>{raf=0;coords.innerHTML=`X <b>${String(cx).padStart(4,'0')}</b> · Y <b>${String(cy).padStart(4,'0')}</b>`;coords.classList.add('on')};
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;cx=Math.round(e.clientX);cy=Math.round(e.clientY);if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
-document.addEventListener('mouseleave',()=>coords.classList.remove('on'))}
+const coords=$('#coords'), cxEl=$('#cx'), cyEl=$('#cy');
+if(coords&&cxEl&&cyEl){let raf=0,cx=0,cy=0;const fmt=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
+const draw=()=>{raf=0;cxEl.textContent=fmt(cx);cyEl.textContent=fmt(cy);coords.classList.add('on')};
+const reset=()=>{if(raf){cancelAnimationFrame(raf);raf=0}cxEl.textContent='----';cyEl.textContent='----';coords.classList.remove('on')};
+const onMove=e=>{if(e.pointerType==='touch')return;cx=e.clientX;cy=e.clientY;if(!raf)raf=requestAnimationFrame(draw)};
+const onLeave=()=>{reset()};
+const onTouch=()=>reset();
+if(!matchMedia('(hover: none), (pointer: coarse)').matches){
+addEventListener('pointermove',onMove,{passive:true});
+document.addEventListener('mouseleave',onLeave);
+addEventListener('touchstart',onTouch,{passive:true});
+addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);removeEventListener('pointermove',onMove);document.removeEventListener('mouseleave',onLeave);removeEventListener('touchstart',onTouch)},{once:true})}}
 }
 </script>
-<div id="coords" class="mono" aria-hidden="true">X 0000 · Y 0000</div>
+<div id="coords" class="mono" aria-hidden="true">X <b id="cx">----</b> · Y <b id="cy">----</b></div>
 </body>
 </html>

@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:linear-gradient(var(
 h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1;margin:0}a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}a,button{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}strong{color:var(--ink)}
 .wrap{max-width:1140px;margin:auto;padding-inline:max(20px,4vw)}.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
-#xhair{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s ease}#xhair.on{opacity:1}#xhair .xv,#xhair .xh{position:fixed;top:0;left:0;background:var(--gold);opacity:.24;will-change:transform}#xhair .xv{width:1px;height:100vh}#xhair .xh{height:1px;width:100vw}#xhair .xd{position:fixed;top:0;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);will-change:transform}#xhair .xl{position:fixed;top:0;left:0;padding:4px 8px;background:var(--panel);border:1px solid var(--line);color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;will-change:transform}#xhair .xl b{color:var(--rose);font-weight:600}@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#xhair{display:none}}
+#xhair{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .18s ease}#xhair.on{opacity:1}#xhair .xv,#xhair .xh{position:fixed;top:0;left:0;background:var(--gold);opacity:.38;box-shadow:0 0 6px var(--gold);will-change:transform}#xhair .xv{width:1px;height:100vh}#xhair .xh{height:1px;width:100vw}#xhair .xd{position:fixed;top:0;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);will-change:transform}#xhair .xl{position:fixed;top:0;left:0;padding:4px 8px;background:var(--panel);border:1px solid var(--gold);color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;will-change:transform}#xhair .xl b{color:var(--rose);font-weight:600}@media(hover:none) and (pointer:coarse){#xhair{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -249,7 +249,7 @@ $$('.s,footer').forEach(s=>seen.observe(s));
 
 /* ---- Cursor X/Y crosshair ---- */
 const xhair=$('#xhair'), xv=$('#xv'), xh=$('#xh'), xd=$('#xd'), xl=$('#xl'), cxEl=$('#cx'), cyEl=$('#cy');
-if(xhair&&xv&&xh&&xd&&xl&&cxEl&&cyEl&&!calm&&!matchMedia('(hover: none), (pointer: coarse)').matches){
+if(xhair&&xv&&xh&&xd&&xl&&cxEl&&cyEl&&!matchMedia('(hover: none) and (pointer: coarse)').matches){
 let raf=0,cx=0,cy=0;const fmt=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
 const draw=()=>{raf=0;const x=Math.round(cx),y=Math.round(cy);
 xv.style.transform=`translate3d(${x}px,0,0)`;xh.style.transform=`translate3d(0,${y}px,0)`;xd.style.transform=`translate3d(${x}px,${y}px,0)`;

@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%}body{margin:0;background:linear-gradient(var(
 h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1;margin:0}a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}a,button{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}strong{color:var(--ink)}
 .wrap{max-width:1140px;margin:auto;padding-inline:max(20px,4vw)}.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
-#coords{position:fixed;right:16px;bottom:16px;z-index:4;padding:6px 10px;background:var(--panel);border:1px solid var(--line);color:var(--dim);pointer-events:none;font-variant-numeric:tabular-nums;opacity:.8;transition:opacity .2s ease,border-color .2s ease}#coords.on{opacity:1}#coords b{color:var(--rose);font-weight:600}@media(max-width:640px){#coords{right:12px;bottom:12px;padding:5px 8px;font-size:12px}}
+#xhair{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s ease}#xhair.on{opacity:1}#xhair .xv,#xhair .xh{position:fixed;top:0;left:0;background:var(--gold);opacity:.24;will-change:transform}#xhair .xv{width:1px;height:100vh}#xhair .xh{height:1px;width:100vw}#xhair .xd{position:fixed;top:0;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);will-change:transform}#xhair .xl{position:fixed;top:0;left:0;padding:4px 8px;background:var(--panel);border:1px solid var(--line);color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;will-change:transform}#xhair .xl b{color:var(--rose);font-weight:600}@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#xhair{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -247,21 +247,24 @@ if(!calm){let r=0,n=roles[0].length,del=true;const type=()=>{n+=del?-1:1;$('#rol
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55%'});
 $$('.s,footer').forEach(s=>seen.observe(s));
 
-/* ---- Cursor X/Y coordinates ---- */
-const coords=$('#coords'), cxEl=$('#cx'), cyEl=$('#cy');
-if(coords&&cxEl&&cyEl){let raf=0,cx=0,cy=0;const fmt=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
-const draw=()=>{raf=0;cxEl.textContent=fmt(cx);cyEl.textContent=fmt(cy);coords.classList.add('on')};
-const reset=()=>{if(raf){cancelAnimationFrame(raf);raf=0}cxEl.textContent='----';cyEl.textContent='----';coords.classList.remove('on')};
+/* ---- Cursor X/Y crosshair ---- */
+const xhair=$('#xhair'), xv=$('#xv'), xh=$('#xh'), xd=$('#xd'), xl=$('#xl'), cxEl=$('#cx'), cyEl=$('#cy');
+if(xhair&&xv&&xh&&xd&&xl&&cxEl&&cyEl&&!calm&&!matchMedia('(hover: none), (pointer: coarse)').matches){
+let raf=0,cx=0,cy=0;const fmt=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
+const draw=()=>{raf=0;const x=Math.round(cx),y=Math.round(cy);
+xv.style.transform=`translate3d(${x}px,0,0)`;xh.style.transform=`translate3d(0,${y}px,0)`;xd.style.transform=`translate3d(${x}px,${y}px,0)`;
+const lw=xl.offsetWidth||132,lh=xl.offsetHeight||28;
+const lx=x+14+lw>innerWidth?x-lw-12:x+14, ly=y+14+lh>innerHeight?y-lh-12:y+14;
+xl.style.transform=`translate3d(${lx}px,${ly}px,0)`;
+cxEl.textContent=fmt(x);cyEl.textContent=fmt(y);xhair.classList.add('on')};
+const hide=()=>{if(raf){cancelAnimationFrame(raf);raf=0}xhair.classList.remove('on')};
 const onMove=e=>{if(e.pointerType==='touch')return;cx=e.clientX;cy=e.clientY;if(!raf)raf=requestAnimationFrame(draw)};
-const onLeave=()=>{reset()};
-const onTouch=()=>reset();
-if(!matchMedia('(hover: none), (pointer: coarse)').matches){
 addEventListener('pointermove',onMove,{passive:true});
-document.addEventListener('mouseleave',onLeave);
-addEventListener('touchstart',onTouch,{passive:true});
-addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);removeEventListener('pointermove',onMove);document.removeEventListener('mouseleave',onLeave);removeEventListener('touchstart',onTouch)},{once:true})}}
+document.addEventListener('mouseleave',hide);
+addEventListener('touchstart',hide,{passive:true});
+addEventListener('pagehide',()=>{hide();removeEventListener('pointermove',onMove);document.removeEventListener('mouseleave',hide);removeEventListener('touchstart',hide)},{once:true})}
 }
 </script>
-<div id="coords" class="mono" aria-hidden="true">X <b id="cx">----</b> · Y <b id="cy">----</b></div>
+<div id="xhair" aria-hidden="true"><div id="xv" class="xv"></div><div id="xh" class="xh"></div><div id="xd" class="xd"></div><div id="xl" class="xl mono">X <b id="cx">0000</b> · Y <b id="cy">0000</b></div></div>
 </body>
 </html>
